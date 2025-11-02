@@ -1,0 +1,28 @@
+Dataset: Indian Premier League Matches (2008–2022)
+This dataset contains historical data of IPL matches, including results, teams, toss decisions, venues, umpires, and player-level awards.
+
+Data Files:
+- Matches.csv (577 rows, 19 columns)
+- Teams.csv (13 rows, 3 columns)
+
+Key Columns:
+- Match_Id, Match_Date, Season_Id, Team_Name_Id, Opponent_Team_Id
+- Toss_Winner_Id, Toss_Decision, IS_Superover, IS_Result, Is_DuckWorthLewis
+- Win_Type, Won_By, Match_Winner_Id, Man_Of_The_Match_Id
+
+Tasks Overview:
+1. Data Cleaning & Preprocessing
+   - Normalize text fields using PROPER() and TRIM().
+   - Standardize date formats and derive Year/Month.
+   - Use VLOOKUP()/XLOOKUP() to map team IDs to names.
+   - Flag rows where IS_Result=0 or Win_Type in {Tie, No Result}.
+
+2. Data Analysis & Calculations
+   - Compute win mode split (% chasing vs defending).
+   - Toss-to-win conversion rate per team.
+   - Identify top 10 largest win margins by runs and wickets.
+   - Find top venues/cities by match count and win mode distribution.
+
+3. Advanced Excel Concepts
+   - Conditional Formatting: Highlight D/L matches and big wins.
+   - Data Alerts for IS_Result=0 or missing winner info.
